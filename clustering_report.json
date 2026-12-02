@@ -1,0 +1,233 @@
+{
+  "technique": "K-Means post-hoc on ChromaDB HNSW embeddings",
+  "n_clusters": 10,
+  "optimal_k": 5,
+  "metrics": {
+    "silhouette": 0.051875994883549735,
+    "davies_bouldin": 4.150858060183788,
+    "calinski_harabasz": 71.92097827995995
+  },
+  "k_search": {
+    "k": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "inertia": [
+      828.4747064907532,
+      825.6495889023829,
+      816.2160986887264,
+      804.615060688197,
+      793.3837516200618,
+      796.9834276191764,
+      799.6698774363138,
+      781.0629662061571,
+      782.6434977939654,
+      780.0901983527565,
+      765.0672498415787
+    ],
+    "silhouette": [
+      0.07135949353455,
+      0.0413791179997275,
+      0.057994452619948206,
+      0.05305907907981604,
+      0.06336483756235783,
+      0.056140913124478956,
+      0.03694955184019989,
+      0.04670213025052635,
+      0.018987690408431093,
+      0.03939789067178296,
+      0.04539614067726396
+    ]
+  },
+  "cluster_profiles": [
+    {
+      "cluster_id": 0,
+      "size": 707,
+      "unique_cases": 143,
+      "avg_cases_per_chunk": 4.944055944055944,
+      "dominant_topic": "Appeal/Procedure",
+      "top_words": [
+        "appeal",
+        "appellant",
+        "supreme",
+        "reports",
+        "decree"
+      ],
+      "avg_centroid_dist": 0.6892288697594392,
+      "outcomes": {
+        "Not specified": 707
+      }
+    },
+    {
+      "cluster_id": 5,
+      "size": 604,
+      "unique_cases": 72,
+      "avg_cases_per_chunk": 8.38888888888889,
+      "dominant_topic": "Civil/Property",
+      "top_words": [
+        "property",
+        "there",
+        "decree",
+        "right",
+        "supreme"
+      ],
+      "avg_centroid_dist": 0.7411070347463903,
+      "outcomes": {
+        "Not specified": 604
+      }
+    },
+    {
+      "cluster_id": 6,
+      "size": 448,
+      "unique_cases": 63,
+      "avg_cases_per_chunk": 7.111111111111111,
+      "dominant_topic": "Criminal",
+      "top_words": [
+        "evidence",
+        "singh",
+        "there",
+        "appellant",
+        "accused"
+      ],
+      "avg_centroid_dist": 0.7288248230144388,
+      "outcomes": {
+        "Not specified": 448
+      }
+    },
+    {
+      "cluster_id": 9,
+      "size": 432,
+      "unique_cases": 92,
+      "avg_cases_per_chunk": 4.695652173913044,
+      "dominant_topic": "Administrative",
+      "top_words": [
+        "state",
+        "there",
+        "government",
+        "public",
+        "supreme"
+      ],
+      "avg_centroid_dist": 0.776136859491936,
+      "outcomes": {
+        "Not specified": 432
+      }
+    },
+    {
+      "cluster_id": 8,
+      "size": 418,
+      "unique_cases": 66,
+      "avg_cases_per_chunk": 6.333333333333333,
+      "dominant_topic": "Tax/Revenue",
+      "top_words": [
+        "income",
+        "company",
+        "profits",
+        "business",
+        "state"
+      ],
+      "avg_centroid_dist": 0.6875084313201991,
+      "outcomes": {
+        "Not specified": 418
+      }
+    },
+    {
+      "cluster_id": 1,
+      "size": 383,
+      "unique_cases": 55,
+      "avg_cases_per_chunk": 6.963636363636364,
+      "dominant_topic": "Administrative",
+      "top_words": [
+        "state",
+        "goods",
+        "government",
+        "india",
+        "there"
+      ],
+      "avg_centroid_dist": 0.7648878752761554,
+      "outcomes": {
+        "Not specified": 383
+      }
+    },
+    {
+      "cluster_id": 3,
+      "size": 354,
+      "unique_cases": 60,
+      "avg_cases_per_chunk": 5.9,
+      "dominant_topic": "Labour",
+      "top_words": [
+        "company",
+        "tribunal",
+        "appellant",
+        "there",
+        "supreme"
+      ],
+      "avg_centroid_dist": 0.731122028732148,
+      "outcomes": {
+        "Not specified": 354
+      }
+    },
+    {
+      "cluster_id": 2,
+      "size": 350,
+      "unique_cases": 40,
+      "avg_cases_per_chunk": 8.75,
+      "dominant_topic": "Labour",
+      "top_words": [
+        "workmen",
+        "tribunal",
+        "industrial",
+        "dispute",
+        "contract"
+      ],
+      "avg_centroid_dist": 0.711609427533327,
+      "outcomes": {
+        "Not specified": 350
+      }
+    },
+    {
+      "cluster_id": 4,
+      "size": 166,
+      "unique_cases": 13,
+      "avg_cases_per_chunk": 12.76923076923077,
+      "dominant_topic": "Appeal/Procedure",
+      "top_words": [
+        "courts",
+        "supreme",
+        "advocate",
+        "advocates",
+        "practise"
+      ],
+      "avg_centroid_dist": 0.6427219658448738,
+      "outcomes": {
+        "Not specified": 166
+      }
+    },
+    {
+      "cluster_id": 7,
+      "size": 138,
+      "unique_cases": 19,
+      "avg_cases_per_chunk": 7.2631578947368425,
+      "dominant_topic": "Criminal",
+      "top_words": [
+        "power",
+        "sentence",
+        "supreme",
+        "governor",
+        "appeal"
+      ],
+      "avg_centroid_dist": 0.6781429886413796,
+      "outcomes": {
+        "Not specified": 138
+      }
+    }
+  ]
+}

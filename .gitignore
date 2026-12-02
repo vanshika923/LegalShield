@@ -27,3 +27,8 @@ Thumbs.db
 
 # Test outputs
 test_output/
+eval_live.txt
+eval_error.txt
+eval_output.txt
+cluster_output.txt
+test_rag.txt

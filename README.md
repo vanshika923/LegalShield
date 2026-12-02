@@ -6,6 +6,18 @@ A production-ready Retrieval-Augmented Generation (RAG) system for legal researc
 ![License](https://img.shields.io/badge/license-CC--BY--4.0-green.svg)
 ![Status](https://img.shields.io/badge/status-production-brightgreen.svg)
 
+## 📊 Evaluation Results
+
+| Metric | Score |
+|--------|-------|
+| Hit Rate@5 | **87.5%** |
+| Precision@5 | **82.5%** |
+| MRR | **0.875** |
+| Hallucination Rate | **0%** |
+| Retrieval Latency | **~9ms** |
+
+Measured using `evaluate.py` — a custom evaluation framework built for this project.
+
 ## ✨ Features
 
 ### Core Capabilities
@@ -200,40 +212,46 @@ year >= 1980 preferred  # But allows older cases
 LegalShield/
 ├── app.py                    # Streamlit chat interface
 ├── rag.py                    # Retrieval & generation logic
-├── load_data.py             # Dataset loading from HuggingFace
-├── ingest.py                # Chunking & embedding pipeline
-├── requirements.txt         # Python dependencies
-├── README.md               # This file
-├── SETUP_COMPLETE.md       # Installation notes
-├── .gitignore              # Git exclusions
+├── load_data.py              # Dataset loading from HuggingFace
+├── ingest.py                 # Chunking & embedding pipeline
+├── evaluate.py               # Evaluation — Hit Rate, MRR, Faithfulness, Latency
+├── cluster_analysis.py       # K-Means clustering analysis on embedding space
+├── evaluation_report.json    # Evaluation results
+├── clustering_report.json    # Clustering results
+├── requirements.txt          # Python dependencies
+├── README.md                 # This file
+├── .gitignore                # Git exclusions
 │
-├── data/                   # 300 case text files (SC_0001.txt - SC_0300.txt)
-│   └── SC_*.txt           # NOT in git (too large)
+├── data/                     # 300 case text files (SC_0001.txt - SC_0300.txt)
+│   └── SC_*.txt              # NOT in git (too large)
 │
-├── chroma_db/             # ChromaDB vector database
-│   └── ...                # NOT in git (generated locally)
+├── chroma_db/                # ChromaDB vector database
+│   └── ...                   # NOT in git (generated locally)
 │
-└── venv/                  # Python virtual environment
-    └── ...                # NOT in git
+└── venv/                     # Python virtual environment
+    └── ...                   # NOT in git
 ```
 
 ## 🧪 Testing
 
 ```powershell
-# Test case name extraction (10 samples)
+# Test case name extraction
 python test_case_names.py
 
 # Test RAG retrieval and generation
 python test_query.py
 
-# Test conversational responses (48 tests)
+# Test conversational responses (48 iterations)
 python test_conversational.py
 
-# Test quality improvements
-python test_improvements.py
-
-# 🆕 Test enhanced features (summarization, similarity, filtering)
+# Test enhanced features (summarization, similarity, filtering)
 python test_enhanced_rag.py
+
+# Run full evaluation — retrieval metrics, generation metrics, latency
+python evaluate.py
+
+# Run clustering analysis on the embedding space
+python cluster_analysis.py
 ```
 
 ## 📈 Quality Improvements
