@@ -1,0 +1,32 @@
+{
+  "model": "tinyllama",
+  "embed_model": "all-MiniLM-L6-v2",
+  "database": {
+    "total_chunks": 4000,
+    "unique_cases": 177,
+    "avg_chunk_words": 297.24325,
+    "short_chunk_rate": 0.0,
+    "outcome_distribution": {
+      "Not specified": 4000
+    }
+  },
+  "retrieval": {
+    "hit_rate": 0.875,
+    "precision_at_k": 0.825,
+    "mrr": 0.875,
+    "avg_latency_ms": 26.486799999815958
+  },
+  "generation": {
+    "avg_keyword_coverage": 0.6666666666666666,
+    "citation_rate": 0,
+    "avg_faithfulness": 1.0,
+    "hallucination_rate": 0.0,
+    "avg_gen_time_s": 10.062130774999787
+  },
+  "latency": {
+    "mean_embed_ms": 51.139733333608696,
+    "mean_retrieval_ms": 8.78726666693789,
+    "mean_gen_s": 10.676931533333422,
+    "mean_e2e_s": 10.736858533333969
+  }
+}
