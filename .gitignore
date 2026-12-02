@@ -32,3 +32,6 @@ eval_error.txt
 eval_output.txt
 cluster_output.txt
 test_rag.txt
+
+# ChromaDB runtime files
+chroma_db/chroma.sqlite3
