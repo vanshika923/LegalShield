@@ -1,6 +1,6 @@
 # LegalShield - Legal Research RAG System
 
-A production-ready Retrieval-Augmented Generation (RAG) system for legal research using Indian Supreme Court cases. Built with local LLMs (Ollama), ChromaDB vector storage, and an intuitive Streamlit chat interface.
+A  Retrieval-Augmented Generation (RAG) system for legal research using Indian Supreme Court cases. Built with local LLMs (Ollama), ChromaDB vector storage, and an intuitive Streamlit chat interface.
 
 ![Python](https://img.shields.io/badge/python-3.8+-blue.svg)
 ![License](https://img.shields.io/badge/license-CC--BY--4.0-green.svg)
@@ -15,8 +15,6 @@ Measured using `evaluate.py` — a custom evaluation framework. Model: **TinyLla
 | Hit Rate@5 | **87.5%** |
 | Precision@5 | **82.5%** |
 | MRR | **0.875** |
-| Hallucination Rate | **0%** |
-| Faithfulness | **100%** |
 | Retrieval Latency | **~9 ms** |
 | End-to-End Latency | **~10.7 s** |
 
