@@ -9,7 +9,7 @@ from ollama import Client
 import re
 
 # Configuration
-OLLAMA_MODEL = "phi3:mini"
+OLLAMA_MODEL = "tinyllama"
 OLLAMA_HOST = "http://localhost:11434"
 
 
@@ -284,32 +284,27 @@ def summarize_case(case_identifier):
     case_name = chunks[0]['case_name']
     case_name_display = clean_case_name(case_name)
     
-    # Limit to first 10 chunks for reasonable summary length
-    chunks_to_use = chunks[:10]
-    
-    # Concatenate chunk texts
-    full_text = "\n\n".join([chunk['text'] for chunk in chunks_to_use])
-    
-    # Create summary prompt
-    prompt = f"""You are a legal research assistant. Summarize the following case excerpts from {case_name_display}.
+    # Limit to first 3 chunks for TinyLlama (sending 10 chunks = too slow)
+    chunks_to_use = chunks[:3]
 
-INSTRUCTIONS:
-1. Provide a structured summary with these sections:
-   - **Facts**: What happened (parties, events, lower court decisions)
-   - **Legal Issues**: What questions the court addressed
-   - **Holding**: What the court decided
-   - **Reasoning**: Why the court decided this way
-   - **Outcome**: Final disposition
+    # Truncate each chunk to 150 words to keep prompt manageable
+    def truncate(text, max_words=150):
+        words = text.split()
+        return " ".join(words[:max_words]) + ("..." if len(words) > max_words else "")
 
-2. Use ONLY information from the provided excerpts
-3. If a section cannot be determined from excerpts, state "Not shown in excerpts"
-4. Be concise but complete
-5. Use legal terminology appropriately
+    full_text = "\n\n".join([truncate(chunk['text']) for chunk in chunks_to_use])
 
-Case Excerpts:
+    # TinyLlama-optimised summary prompt — short and direct
+    prompt = f"""Summarize this Indian Supreme Court case: {case_name_display}
+
+Excerpts:
 {full_text}
 
-Summary:"""
+Write a short summary with these sections:
+Facts:
+Issues:
+Holding:
+Outcome:"""
     
     print(f"Generating summary for: {case_name_display}")
     
@@ -318,7 +313,13 @@ Summary:"""
     response = client.chat(
         model=OLLAMA_MODEL,
         messages=[{"role": "user", "content": prompt}],
-        options={"temperature": 0.2}
+        options={
+            "temperature": 0.1,
+            "num_predict": 300,
+            "top_k": 20,
+            "repeat_penalty": 1.15,
+            "stop": ["\n\nExcerpts:", "Question:", "User:"]
+        }
     )
     
     summary = response['message']['content']
@@ -334,7 +335,7 @@ Summary:"""
     }
 
 
-def generate(query, k=5, filters=None, query_type="general"):
+def generate(query, k=3, filters=None, query_type="general"):
     """
     Generate an answer to the query using retrieved chunks and Ollama.
     Uses consistent case names throughout answer and sources.
@@ -369,7 +370,11 @@ def generate(query, k=5, filters=None, query_type="general"):
     
     print(f"Retrieved {len(chunks)} chunks from {len(set(c['case_name'] for c in chunks))} cases")
     
-    # Build context from chunks, grouped by case
+    # Build context — truncate each chunk to 120 words to keep prompt tight for TinyLlama
+    def truncate_chunk(text, max_words=120):
+        words = text.split()
+        return " ".join(words[:max_words]) + ("..." if len(words) > max_words else "")
+
     cases_dict = {}
     for chunk in chunks:
         display_name = chunk['case_name_display']
@@ -382,42 +387,24 @@ def generate(query, k=5, filters=None, query_type="general"):
         # Use first chunk's reference numbers
         refs = ", ".join([f"[{c['ref_number']}]" for c in case_chunks])
         case_context = f"{refs} {case_name}\n"
-        if case_chunks[0]['disposal_nature'] != 'Not specified':
-            case_context += f"Outcome: {case_chunks[0]['disposal_nature']}\n"
-        case_context += "\n".join([c['text'] for c in case_chunks])
+        case_context += "\n".join([truncate_chunk(c['text']) for c in case_chunks])
         context_parts.append(case_context)
     
     context = "\n\n---\n\n".join(context_parts)
     
-    # Improved prompt - more precise instructions
-    prompt = f"""You are a legal research assistant analyzing Indian Supreme Court cases. Answer the user's question based ONLY on the provided excerpts.
+    # TinyLlama-optimised prompt — short, direct, no multi-rule lists
+    prompt = f"""You are a legal assistant. Use ONLY the case excerpts below to answer the question. Cite each case as [1], [2], etc.
 
-STRICT RULES:
-1. Use ONLY information from the provided excerpts - no external knowledge
-2. For each case, state what the excerpt says the court decided or discussed
-3. If the excerpt only shows procedure or part of a judgment, write "the excerpt does not show the holding" instead of guessing
-4. Do NOT attribute one judge's opinion to "the court" unless the excerpt says so
-5. Mention an article or statute ONLY if it appears in the excerpt
-6. Cite by the reference numbers shown (e.g., "[1]", "[2]")
-7. Do NOT combine or synthesize reasoning from different cases
-
-ANSWER FORMAT:
-[1] Case Name: State what this excerpt says. If it's just procedure, say "the excerpt does not show the holding."
-
-[2] Case Name: State what this excerpt says...
-
-Limits: This answer is based only on the retrieved excerpts, which may be incomplete or dated.
-
-Case Excerpts:
+Excerpts:
 {context}
 
-User Question: {query}
+Question: {query}
 
-Answer:"""
+Answer (cite sources):"""
 
     print(f"Generating answer using {OLLAMA_MODEL}...")
-    
-    # Call Ollama with low temperature for more focused responses
+
+    # Call Ollama — tuned for TinyLlama: low temp, capped tokens, stop sequences
     client = Client(host=OLLAMA_HOST)
     response = client.chat(
         model=OLLAMA_MODEL,
@@ -428,7 +415,12 @@ Answer:"""
             }
         ],
         options={
-            "temperature": 0.15  # Low temperature for focused, factual responses
+            "temperature": 0.1,
+            "num_predict": 250,       # Cap output — TinyLlama rambles beyond this
+            "top_k": 20,              # Tighter sampling = more focused
+            "top_p": 0.85,
+            "repeat_penalty": 1.15,   # Reduce repetition
+            "stop": ["\n\nQuestion:", "\n\nExcerpts:", "User:", "Assistant:"]
         }
     )
     

@@ -354,14 +354,26 @@ def is_legal_query(text):
     legal_keywords = [
         "case", "court", "law", "legal", "judge", "trial", "verdict", "appeal",
         "defendant", "plaintiff", "rights", "conviction", "evidence", "statute",
-        "ruling", "lawsuit", "criminal", "civil", "jurisdiction", "precedent"
+        "ruling", "lawsuit", "criminal", "civil", "jurisdiction", "precedent",
+        # Indian legal / constitutional terms
+        "article", "section", "act", "petition", "special leave", "grounds",
+        "supreme court", "high court", "tribunal", "constitution", "fundamental",
+        "writ", "habeas", "mandamus", "injunction", "decree", "order",
+        "accused", "offence", "bail", "sentence", "acquittal", "conviction",
+        "property", "contract", "damages", "liability", "negligence",
+        "arbitration", "settlement", "dispute", "industrial", "labour",
+        "income tax", "revenue", "customs", "excise", "assessment",
+        "amendment", "provision", "interpretation", "enforce", "void",
+        "grant", "refuse", "allow", "dismiss", "quash", "uphold",
+        "what are", "how does", "when can", "under what", "explain",
+        "define", "difference between", "meaning of", "scope of"
     ]
     
     if any(keyword in text for keyword in legal_keywords):
         return True
     
-    # Questions longer than 15 words are likely substantive queries
-    if len(text.split()) > 15:
+    # Questions longer than 8 words are likely substantive queries
+    if len(text.split()) > 8:
         return True
     
     # Default to False for short, non-legal-looking text
@@ -376,20 +388,7 @@ def generate_conversational_response(user_message):
     from ollama import Client
     
     # Create a conversational prompt without case retrieval
-    prompt = f"""You are a friendly legal research assistant. The user sent you a casual message (not a legal query).
-
-Respond naturally and helpfully. Keep it brief (1-3 sentences).
-
-Guidelines:
-- For greetings: Be welcoming and explain you can help with legal research
-- For "what can you do": Explain you search court cases and provide citations
-- For thanks: Acknowledge warmly
-- For goodbyes: Be friendly
-- For other casual messages: Respond naturally while steering toward legal assistance
-
-User message: {user_message}
-
-Your response:"""
+    prompt = f"""You are a legal research assistant. Reply briefly and helpfully to this message: {user_message}"""
     
     client = Client(host=OLLAMA_HOST)
     response = client.chat(
