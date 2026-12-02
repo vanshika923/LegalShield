@@ -4,7 +4,6 @@ A  Retrieval-Augmented Generation (RAG) system for legal research using Indian S
 
 ![Python](https://img.shields.io/badge/python-3.8+-blue.svg)
 ![License](https://img.shields.io/badge/license-CC--BY--4.0-green.svg)
-![Status](https://img.shields.io/badge/status-production-brightgreen.svg)
 
 ## 📊 Evaluation Results
 
